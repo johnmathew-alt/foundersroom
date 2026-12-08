@@ -135,7 +135,6 @@ function validate(b) {
   if (!d.currentRole) e.currentRole = 'Please tell us your current role.';
   if (!d.company) e.company = 'Please enter a company or project name, or choose “Use N/A”.';
   if (!CATEGORY_TAGS[d.memberCategory]) e.memberCategory = 'Please choose one of the listed categories.';
-  if (d.gain.length < 10) e.gain = 'Please add a little more detail. A sentence or two is plenty.';
   return { data: d, errors: e };
 }
 
@@ -160,20 +159,18 @@ function istNow() {
 }
 
 function applicationText(d, reference) {
-  return [
+  const lines = [
     `Founders Room application ${reference}`,
     `Applied: ${istNow()}`,
     `Category: ${d.memberCategory}`,
     `Role: ${d.currentRole}`,
     `Company/project: ${d.company}`,
-    `LinkedIn: ${d.linkedinUrl}`,
-    '',
-    'What they want to gain:',
-    d.gain,
-    '',
-    'How they could contribute:',
-    d.contribution || '(not answered)'
-  ].join('\n');
+    `LinkedIn: ${d.linkedinUrl}`
+  ];
+  // Older versions of the form asked these two questions; keep them if ever sent.
+  if (d.gain) lines.push('', 'What they want to gain:', d.gain);
+  if (d.contribution) lines.push('', 'How they could contribute:', d.contribution);
+  return lines.join('\n');
 }
 
 /* ---------------- Routes ---------------- */
