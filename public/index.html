@@ -24,7 +24,7 @@
 
   POST {applicationsEndpoint}   Content-Type: application/json   Idempotency-Key: <uuid>
   Body: { fullName, email, linkedinUrl, currentRole, company ("N/A" allowed),
-          memberCategory, gain, contribution }
+          memberCategory }
   Success (200/201), the only response treated as success:
           { "success": true, "applicationReference": "<assigned by backend>" }
   Validation (400/422): { "success": false, "message": "...", "errors": { field: "..." } }
@@ -685,24 +685,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
             </div>
           </fieldset>
 
-          <fieldset class="form-group">
-            <legend class="sr-only">Your interest</legend>
-            <div class="form-row form-row-2">
-
-            <div class="field" data-field="gain">
-              <label for="gain">What would you like to gain from the Founders’ Room?</label>
-              <textarea id="gain" name="gain" rows="4" maxlength="1000" required aria-describedby="gain-count gain-error"></textarea>
-              <div class="field-meta"><p class="field-error" id="gain-error" hidden></p><span class="char-count" id="gain-count" data-count-for="gain" aria-live="off">0 / 1000</span></div>
-            </div>
-
-            <div class="field" data-field="contribution">
-              <label for="contribution">How could you contribute to the community? <span class="optional">(Optional)</span></label>
-              <textarea id="contribution" name="contribution" rows="4" maxlength="1000" aria-describedby="contribution-count contribution-error"></textarea>
-              <div class="field-meta"><p class="field-error" id="contribution-error" hidden></p><span class="char-count" id="contribution-count" data-count-for="contribution" aria-live="off">0 / 1000</span></div>
-            </div>
-            </div>
-          </fieldset>
-
           <div class="form-actions">
   <button class="btn btn-primary btn-submit" type="submit" data-submit>
             <span class="btn-spinner" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span>
@@ -915,7 +897,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
     "Other"
   ];
   var NOT_APPLICABLE = "N/A";
-  var FIELD_ORDER = ["fullName", "email", "linkedinUrl", "currentRole", "company", "memberCategory", "gain", "contribution"];
+  var FIELD_ORDER = ["fullName", "email", "linkedinUrl", "currentRole", "company", "memberCategory"];
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   var els = {};
@@ -981,8 +963,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
     if (!value("company")) e.company = "Please enter a company or project name, or choose “Use N/A”.";
     if (!value("memberCategory")) e.memberCategory = "Please choose the category that fits you best.";
     else if (MEMBER_CATEGORIES.indexOf(value("memberCategory")) === -1) e.memberCategory = "Please choose one of the listed categories.";
-    if (!value("gain")) e.gain = "Please tell us what you’d like to gain from the Founders’ Room.";
-    else if (value("gain").length < 10) e.gain = "Please add a little more detail. A sentence or two is plenty.";
     return e;
   }
 
@@ -1083,9 +1063,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
       linkedinUrl: normaliseLinkedInUrl(value("linkedinUrl")) || value("linkedinUrl"),
       currentRole: value("currentRole"),
       company: value("company"),
-      memberCategory: value("memberCategory"),
-      gain: value("gain"),
-      contribution: value("contribution")
+      memberCategory: value("memberCategory")
     };
   }
 
